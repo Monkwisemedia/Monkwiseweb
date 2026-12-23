@@ -10,6 +10,9 @@ export default function FullPageScroll({ children }: { children: React.ReactNode
   const dirRef = useRef<1 | -1>(1);
   const prevSectionRef = useRef(current);
   const touchStart = useRef(0);
+  const touchScroller = useRef<HTMLElement | null>(null);
+  const touchAtEdge = useRef({ top: true, bottom: true });
+  const innerScrollAt = useRef(0);
 
   // Track prev + direction for animation
   const prevCurrent = prevRef.current;
@@ -21,19 +24,43 @@ export default function FullPageScroll({ children }: { children: React.ReactNode
   const navigate = (d: 1 | -1) => go(current + d);
 
   useEffect(() => {
+    // A screen taller than the window marks its scroll area with data-scroll.
+    // It scrolls normally first; we change screens only once it is at its edge.
+    const scrollerOf = (target: EventTarget | null) =>
+      target instanceof Element ? target.closest<HTMLElement>("[data-scroll]") : null;
+    const canScroll = (el: HTMLElement, d: 1 | -1) =>
+      d > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0;
+
     const onWheel = (e: WheelEvent) => {
+      const d = e.deltaY > 0 ? 1 : -1;
+      const el = scrollerOf(e.target);
+      if (el && canScroll(el, d)) { innerScrollAt.current = Date.now(); return; }
       e.preventDefault();
+      // swallow leftover trackpad momentum after reaching the edge
+      if (el && Date.now() - innerScrollAt.current < 400) { innerScrollAt.current = Date.now(); return; }
       if (Math.abs(e.deltaY) < 5) return;
-      navigate(e.deltaY > 0 ? 1 : -1);
+      navigate(d);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (["ArrowDown","PageDown"].includes(e.key)) { e.preventDefault(); navigate(1); }
-      if (["ArrowUp","PageUp"].includes(e.key))   { e.preventDefault(); navigate(-1); }
+      const d = ["ArrowDown","PageDown"].includes(e.key) ? 1 : ["ArrowUp","PageUp"].includes(e.key) ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const el = document.querySelectorAll<HTMLElement>("[data-scroll]")[0];
+      if (el && canScroll(el, d)) { el.scrollBy({ top: d * el.clientHeight * 0.6, behavior: "smooth" }); return; }
+      navigate(d);
     };
-    const onTouchStart = (e: TouchEvent) => { touchStart.current = e.touches[0].clientY; };
+    const onTouchStart = (e: TouchEvent) => {
+      touchStart.current = e.touches[0].clientY;
+      const el = scrollerOf(e.target);
+      touchScroller.current = el;
+      if (el) touchAtEdge.current = { top: !canScroll(el, -1), bottom: !canScroll(el, 1) };
+    };
     const onTouchEnd   = (e: TouchEvent) => {
       const diff = touchStart.current - e.changedTouches[0].clientY;
-      if (Math.abs(diff) > 50) navigate(diff > 0 ? 1 : -1);
+      if (Math.abs(diff) <= 50) return;
+      // a swipe that began mid-content only scrolls; it does not change screens
+      if (touchScroller.current && !(diff > 0 ? touchAtEdge.current.bottom : touchAtEdge.current.top)) return;
+      navigate(diff > 0 ? 1 : -1);
     };
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("keydown", onKey);

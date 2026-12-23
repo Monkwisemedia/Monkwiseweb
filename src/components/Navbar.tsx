@@ -6,6 +6,7 @@ import { useScroll } from "@/context/ScrollContext";
 
 const LINKS = [
   { id: "services",     label: "Services" },
+  { id: "plans",        label: "Plans" },
   { id: "work",         label: "Work" },
   { id: "process",      label: "Process" },
   { id: "testimonials", label: "Results" },

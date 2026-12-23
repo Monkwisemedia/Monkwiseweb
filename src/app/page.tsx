@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Brands from "@/components/Brands";
 import Services from "@/components/Services";
+import Plans from "@/components/Plans";
 import Portfolio from "@/components/Portfolio";
 import Process from "@/components/Process";
 import Testimonials from "@/components/Testimonials";
@@ -19,6 +20,7 @@ export default function Home() {
         <div className="w-full h-full"><Hero /></div>
         <div className="w-full h-full"><Brands /></div>
         <div className="w-full h-full"><Services /></div>
+        <div className="w-full h-full"><Plans /></div>
         <div className="w-full h-full"><Portfolio /></div>
         <div className="w-full h-full"><Process /></div>
         <div className="w-full h-full"><Testimonials /></div>

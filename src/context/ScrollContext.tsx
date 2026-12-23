@@ -19,14 +19,15 @@ export const SECTION_IDS: Record<string, number> = {
   top:          0,
   brands:       1,
   services:     2,
-  work:         3,
-  process:      4,
-  testimonials: 5,
-  contact:      6,
+  plans:        3,
+  work:         4,
+  process:      5,
+  testimonials: 6,
+  contact:      7,
 };
 
 export const SECTION_NAMES = [
-  "Home", "Brands", "Services", "Portfolio",
+  "Home", "Brands", "Services", "Plans", "Portfolio",
   "Process", "Results", "Contact",
 ];
 
