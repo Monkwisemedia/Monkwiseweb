@@ -11,10 +11,13 @@ const PLANS = [
     cta: "Get Started",
     features: [
       "8 Reels",
-      "12 Graphics",
+      "8 Graphics",
       "Content Creation",
       "Ads Management",
       "Growth Strategy",
+      "Google Business Profile (GMB) Management",
+      "Social Media Handling",
+      "Monthly Report",
     ],
   },
   {
@@ -25,13 +28,14 @@ const PLANS = [
     popular: true,
     features: [
       "12 Reels",
-      "15–18 Graphics",
+      "12 Graphics",
       "Regular Interactive Stories",
       "Content Creation",
       "Ads Management",
       "Growth Strategy",
-      "Influencer Collaboration",
+      "Influencer Collaboration Management",
       "Google Business Profile Management",
+      "Detailed Monthly Analysis Report",
     ],
   },
   {
@@ -40,13 +44,13 @@ const PLANS = [
     tagline: "For brands that want a complete marketing team",
     cta: "Book a Call",
     features: [
-      "Unlimited Reels and Graphics*",
+      "Unlimited Reels and Graphics* (According to Strategy)",
       "Regular Interactive Stories",
       "Content Creation",
       "Ads Management",
       "Ad Creative Testing",
       "Growth Strategy",
-      "Influencer Collaboration",
+      "1 Influencer Collaboration Included",
       "Google Business Profile Management",
       "WhatsApp and Instagram Auto-Replies for Leads",
       "Competitor and Trend Tracking",
@@ -130,7 +134,8 @@ export default function Plans() {
           <p className="mt-5 text-center text-xs leading-relaxed text-fg-muted">
             *Produced as per a monthly content calendar agreed in advance.
             <br />
-            Ad spend, influencer fees and any third-party tool charges are separate.
+            Ad spend and any third-party tool charges are separate. Influencer fees are separate,
+            except for the 1 collaboration included in Premium.
           </p>
         </div>
       </div>
